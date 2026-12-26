@@ -1,0 +1,27 @@
+cask "patternsoft" do
+  arch arm: "aarch64", intel: "x64"
+
+  version "0.7.0"
+  sha256 arm:   "30a8beb1a48b95f81e5696114b858ac3b3af62a1f88628424ea847458d891745",
+         intel: "9c23c9429d9975de8e5397a7cc0774879b571506d568f4ed088c9077861906ac"
+
+  url "https://github.com/DRYTRIX/PatternSoft/releases/download/v#{version}/PatternSoft_#{version}_#{arch}.dmg"
+  name "PatternSoft"
+  desc "Draft sewing patterns to your measurements"
+  homepage "https://github.com/DRYTRIX/PatternSoft"
+
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  depends_on macos: ">= :high_sierra"
+
+  app "PatternSoft.app"
+
+  zap trash: [
+    "~/Library/Application Support/com.patternsoft.patternsoft",
+    "~/Library/Caches/com.patternsoft.patternsoft",
+    "~/Library/WebKit/com.patternsoft.patternsoft",
+  ]
+end

@@ -1,0 +1,45 @@
+name: Update PatternSoft
+
+# Checks once a day for a new PatternSoft release and updates the cask's version and hashes,
+# taken from the release's checksum file.
+on:
+  schedule:
+    - cron: '40 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Update the cask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cask=Casks/patternsoft.rb
+          latest=$(gh release view -R DRYTRIX/PatternSoft --json tagName -q .tagName | sed 's/^v//')
+          current=$(sed -n 's/^  version "\(.*\)"$/\1/p' "$cask")
+          if [ "$latest" = "$current" ]; then
+            echo "Already at $current."
+            exit 0
+          fi
+          sums=$(gh release download "v$latest" -R DRYTRIX/PatternSoft -p "patternsoft-$latest-checksums.txt" -O -)
+          arm=$(echo "$sums" | awk -v f="PatternSoft_${latest}_aarch64.dmg" '$2 == f { print $1 }')
+          intel=$(echo "$sums" | awk -v f="PatternSoft_${latest}_x64.dmg" '$2 == f { print $1 }')
+          if [ -z "$arm" ] || [ -z "$intel" ]; then
+            echo "The checksum file for $latest has no .dmg hashes." >&2
+            exit 1
+          fi
+          sed -i \
+            -e "s/^  version \".*\"$/  version \"$latest\"/" \
+            -e "s/^  sha256 arm:   \".*\",$/  sha256 arm:   \"$arm\",/" \
+            -e "s/^         intel: \".*\"$/         intel: \"$intel\"/" \
+            "$cask"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "patternsoft $latest"
+          git push
