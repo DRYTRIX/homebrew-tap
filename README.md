@@ -35,3 +35,16 @@ with the hashes taken from the release's checksum file.
 Report problems with the app at
 [DRYTRIX/PatternSoft](https://github.com/DRYTRIX/PatternSoft/issues), and problems with installing
 it through Homebrew here.
+
+---
+
+<p align="center">
+  <a href="https://drytrix.com/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=homebrew-tap">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://drytrix.com/assets/images/drytrix-logo-dark.svg?v=2">
+      <img src="https://drytrix.com/assets/images/drytrix-logo.svg?v=2" alt="DryTrix" height="32">
+    </picture>
+  </a>
+  <br>
+  <sub>Made in Belgium by <a href="https://drytrix.com/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=homebrew-tap">DryTrix</a>: free, open-source software.</sub>
+</p>
